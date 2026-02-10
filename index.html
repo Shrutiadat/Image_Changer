@@ -1,0 +1,100 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Changer</title>
+    <style>
+      body {
+        background-color: black;
+        color: white;
+      }
+      div {
+        width: 500px;
+        height: 300px;
+        border: 2px solid white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Image Changer</h1>
+
+    <div onmouseover="image1()" onmouseleave="image2()"></div>
+
+    <script>
+      function image1() {
+        let div = document.querySelector("div");
+        div.innerHTML =
+          '<img src="London.jpg" alt="London" width="500" height="300">';
+        
+      }
+
+      function image2() {
+        let div = document.querySelector("div");
+        div.innerHTML =
+          '<img src="new-york.jpg" alt="New York" width="500" height="300">';
+      }
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Changer</title>
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        text-align: center;
+      }
+      .image_Container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+      .image_Container img {
+        width: 900px;
+        height: 500px;
+        border: 2px solid white;
+        margin: 0 auto;
+      }
+
+      .image_Container h2 {
+        background-color: yellow;
+        color: black;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid blue;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Image Changer</h1>
+    <div class="image_Container">
+      <img src="London.jpg" alt="" />
+      <h2>London</h2>
+    </div>
+    <script>
+      let img = document.querySelector("img");
+      let h2 = document.querySelector("h2");
+      let prevSrc = img.src;
+      let prevText = h2.innerText;
+
+      img.addEventListener("mouseover", () => {
+        img.src = "new-york.jpg";
+        h2.innerText = "New York";
+        img.style.border = "2px solid yellow";
+      });
+
+      img.addEventListener("mouseleave", () => {
+        img.src = prevSrc;
+        h2.innerText = prevText;
+        img.style.border = "2px solid blue";
+      });
+    </script>
+  </body>
+</html>
